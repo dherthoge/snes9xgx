@@ -23,14 +23,39 @@ static s16 sticks[4] = { 0, 0, 0, 0 };  // -128..127: lx, ly, rx, ry
 static bool xboxButtonDown = false;
 static bool nextPlayer = false;
 
+// XInput pads that speak the Xbox 360 wired report format under their own ids
+#define EIGHTBITDO_VID 0x2dc8
+#define EIGHTBITDO_ULTIMATE2C_PID 0x310a  // Ultimate 2C Wireless on its 2.4G dongle
+
+static bool isKnownXInputId(u16 vid, u16 pid)
+{
+	return (vid == XBOX360_VID && pid == XBOX360_PID) ||
+		(vid == EIGHTBITDO_VID && pid == EIGHTBITDO_ULTIMATE2C_PID);
+}
+
 static bool isXBOX360(usb_device_entry dev)
 {
-	return dev.vid == XBOX360_VID && dev.pid == XBOX360_PID;
+	return isKnownXInputId(dev.vid, dev.pid);
 }
 
 static bool isXBOX360Gamepad(usb_devdesc devdesc)
 {
-	return devdesc.idVendor == XBOX360_VID && devdesc.idProduct == XBOX360_PID && UsbInput_FirstEndpoint(&devdesc) == endpoint_in;
+	if (!isKnownXInputId(devdesc.idVendor, devdesc.idProduct))
+	{
+		return false;
+	}
+	u8 first = UsbInput_FirstEndpoint(&devdesc);
+	if (devdesc.idVendor == XBOX360_VID)
+	{
+		return first == endpoint_in;
+	}
+	// Third-party pads: use their first IN endpoint, whatever its number
+	if (first == USBINPUT_NO_ENDPOINT || (first & 0x80) == 0)
+	{
+		return false;
+	}
+	endpoint_in = first;
+	return true;
 }
 
 static void onReport(const u8 *report, s32 length)
