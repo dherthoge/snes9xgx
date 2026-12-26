@@ -7,7 +7,8 @@
 extern "C" {
 #endif
 
-// Native Xbox 360 button bits (the Guide button is not reported: it switches player)
+// Native Xbox 360 button bits. Up to four pads:
+// each takes the first free player slot when it attaches.
 #define XBOX360_BUTTON_UP     0x0001
 #define XBOX360_BUTTON_DOWN   0x0002
 #define XBOX360_BUTTON_LEFT   0x0004
@@ -24,6 +25,7 @@ extern "C" {
 #define XBOX360_BUTTON_START  0x2000
 #define XBOX360_BUTTON_L3     0x4000
 #define XBOX360_BUTTON_R3     0x8000
+#define XBOX360_BUTTON_GUIDE  0x10000  // Home on 8BitDo pads
 
 void XBOX360_ScanPads(void);
 bool XBOX360_Connected(int chan);

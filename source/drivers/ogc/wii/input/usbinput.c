@@ -18,7 +18,7 @@ static const UsbInputDriver * const drivers[] =
 };
 #define NUM_DRIVERS ((int)(sizeof(drivers) / sizeof(drivers[0])))
 
-#define USBINPUT_MAX_READERS      4    // UsbReaders in use at once (the slot is 4 bits of the read's token)
+#define USBINPUT_MAX_READERS      8    // UsbReaders in use at once (the slot is 4 bits of the read's token)
 #define USBINPUT_TOKEN_GEN_MASK   0x0FFFFFFFu
 #define USBINPUT_TOKEN_SLOT_SHIFT 28
 

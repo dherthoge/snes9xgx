@@ -62,6 +62,7 @@ static uint32_t MapXbox360ToGeneric(uint32_t xbox_btns) {
 	if (xbox_btns & XBOX360_BUTTON_RT) mask |= INPUT_TRIGGER_ZR;
 	if (xbox_btns & XBOX360_BUTTON_L3) mask |= INPUT_THUMB_L;
 	if (xbox_btns & XBOX360_BUTTON_R3) mask |= INPUT_THUMB_R;
+	if (xbox_btns & XBOX360_BUTTON_GUIDE) mask |= INPUT_BTN_HOME;
 	return mask;
 }
 
